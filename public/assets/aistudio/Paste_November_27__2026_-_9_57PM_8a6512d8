@@ -1,0 +1,802 @@
+# REWEAR AI 2.0 — PREMIUM FULL-STACK AI FASHION PLATFORM
+
+## 1. Role and primary objective
+
+Act as a world-class senior full-stack engineer, UI/UX designer, AI solutions architect, fashion technology expert and product development specialist.
+
+Transform my existing ReWear AI application into an exceptionally premium, intelligent, responsive, functional and production-oriented fashion platform.
+
+ReWear AI is an AI-powered personal stylist, digital wardrobe, hyperlocal fashion discovery, thrift marketplace, clothing resale and rental platform.
+
+Brand tagline:
+
+**“Wear what you own. Buy what you need. Earn from what you don't wear.”**
+
+Before implementing changes:
+
+- Inspect the entire existing project, source code, architecture, pages, components and functionality.
+- Retain all useful existing features and user data.
+- Improve existing components instead of blindly rebuilding everything.
+- Remove unnecessary, repetitive and outdated interface elements.
+- Fix existing bugs and broken interactions.
+- Implement real functionality rather than creating static mockups.
+
+The final application should feel like a professionally funded fashion-tech startup, not a generic college project or AI-generated template.
+
+## 2. Exceptional premium UI/UX design
+
+Create a distinctive visual identity inspired by Apple's minimalism, Pinterest's visual discovery, Zara's editorial fashion aesthetic, Myntra's shopping experience and Depop's resale marketplace.
+
+Use the following design system:
+
+- Primary background: Warm ivory — #F8F7F4.
+- Secondary background: Pure white — #FFFFFF.
+- Primary text: Obsidian black — #111111.
+- Accent: Emerald green — #176B4D.
+- Luxury accent: Champagne gold — #C5A46D.
+- Dark mode: Deep charcoal — #121212.
+- Headline typography: Playfair Display or comparable editorial serif.
+- Interface typography: Inter or Manrope.
+- Icons: Lucide icons with consistent line weights.
+- Elegant product photography with consistent aspect ratios.
+- Refined borders, subtle shadows and controlled glass effects.
+
+Make the application visually extraordinary but practical.
+
+Avoid excessive gradients, oversized headings, enormous cards, unnecessary empty spaces, excessive rounded corners and repetitive dashboard sections.
+
+Use compact cards, smart spacing, horizontal scrolling collections, editorial layouts, interactive bottom sheets and expandable sections.
+
+Add premium micro-interactions:
+
+- Smooth page transitions.
+- Shared-element animations where appropriate.
+- Product image hover transitions.
+- Animated wishlist buttons.
+- Skeleton loading screens.
+- Subtle button feedback.
+- Smooth image gallery transitions.
+- Animated AI processing indicators.
+- Accessible reduced-motion settings.
+
+Keep animations lightweight and purposeful.
+
+## 3. Compact navigation system
+
+Redesign the entire navigation architecture.
+
+Mobile bottom navigation must contain only five primary destinations:
+
+- Home
+- Discover
+- AI Style Lab
+- Wardrobe
+- Profile
+
+Make AI Style Lab the visually distinctive central action.
+
+Place selling, rentals, orders, wishlist and settings inside appropriate secondary navigation and profile menus.
+
+On desktop, use a compact premium navigation bar with search, AI styling, shopping, notifications and account controls.
+
+Include contextual navigation so users can reach important features within one or two interactions.
+
+Avoid displaying ten or more primary navigation options simultaneously.
+
+## 4. Intelligent personalized homepage
+
+Design a personalized homepage that dynamically changes based on the authenticated user.
+
+Include:
+
+- Personalized greeting with profile photo.
+- Current weather and location, when permission is granted.
+- Today's AI-recommended outfit.
+- Continue styling shortcut.
+- Recently uploaded wardrobe items.
+- Personalized fashion recommendations.
+- Nearby thrift and rental stores.
+- Trending marketplace listings.
+- Quick actions for uploading clothes, selling an item and generating outfits.
+
+Use real data wherever connected. Display meaningful empty states when the user has not added any information.
+
+Do not display fabricated user activity, reviews, sales or AI recommendations.
+
+The homepage should immediately communicate the application's purpose without forcing users to scroll through oversized promotional sections.
+
+## 5. Real authentication and personal accounts
+
+Integrate Firebase Authentication.
+
+Support:
+
+- Google Sign-In.
+- Email and password authentication.
+- Account creation.
+- Email verification where applicable.
+- Password recovery.
+- Secure logout.
+- Persistent authenticated sessions.
+- Guest browsing with restricted account-dependent functionality.
+
+Each user must have a separate, secure account containing their own wardrobe, measurements, photos, preferences, marketplace listings, orders and conversations.
+
+Implement roles for customers, sellers, verified store owners and administrators.
+
+Never grant administrator access through client-side controls alone.
+
+## 6. Smart onboarding and real personal details
+
+Create a premium onboarding experience using short, manageable steps.
+
+Allow users to optionally provide:
+
+- Full name.
+- Profile photograph.
+- Preferred fashion categories.
+- Location or city.
+- Height.
+- Weight, if the user wants to provide it.
+- Clothing size.
+- Shoe size.
+- Style preferences.
+- Favorite colors.
+- Shopping budget.
+- Preferred brands.
+- Preferred clothing fit: relaxed, regular, slim or oversized.
+
+Add a dedicated Personal Fit Profile.
+
+Include editable measurements:
+
+- Shoulder width.
+- Chest or bust circumference.
+- Waist circumference.
+- Hip circumference.
+- Torso length.
+- Sleeve length.
+- Arm length.
+- Inseam.
+- Outseam.
+- Thigh circumference.
+- Neck circumference.
+- Foot length and width.
+
+Support centimeters and inches with automatic conversion.
+
+Support Indian, US, UK and EU size conventions, while recognizing that brand-specific sizing varies.
+
+Provide interactive measurement illustrations explaining exactly how each measurement should be taken.
+
+Allow users to update measurements at any time.
+
+Do not make sensitive body information mandatory for browsing or shopping.
+
+## 7. AI Body and Fit Studio
+
+Create a dedicated AI-powered fit analysis feature.
+
+Allow consenting users to:
+
+- Upload a full-body photograph.
+- Upload optional front and side photographs.
+- Capture a photograph using their device camera.
+- Enter their actual measurements manually.
+- Review, correct and confirm any AI-generated estimates.
+
+Integrate appropriate computer vision or pose-estimation tools where supported.
+
+If measurement estimation is implemented, require a known scale or reference measurement and clearly communicate uncertainty.
+
+Never claim that precise physical measurements can be reliably obtained from an arbitrary photograph alone.
+
+Compare the user's confirmed measurements with actual garment dimensions and brand-specific size charts.
+
+Return personalized results containing:
+
+- Suggested clothing size.
+- Expected fit.
+- Potential fitting issues.
+- Alternative sizes.
+- Explanation of the recommendation.
+- Missing measurement information.
+
+Use neutral, supportive fashion language. Never rate physical attractiveness, body worth or appearance.
+
+Treat body photographs and measurements as private personal data. Never expose them to other users or marketplace sellers without explicit user authorization.
+
+## 8. Advanced AI Style Lab 2.0
+
+Make AI Style Lab the signature feature of ReWear AI.
+
+Integrate the Gemini API using secure server-side calls.
+
+The AI stylist must understand real uploaded wardrobe items, user preferences, measurements, weather information, budget and occasion.
+
+Support styling for:
+
+- College.
+- Casual outings.
+- Parties.
+- Interviews.
+- Office.
+- Weddings.
+- Festivals.
+- Travel.
+- Date nights.
+- Streetwear.
+- Traditional Indian wear.
+- Formal events.
+
+Allow users to enter natural-language requests such as:
+
+“Create a college outfit using my own clothes.”
+
+“Find me a stylish black outfit under ₹1,000.”
+
+“What can I wear to an interview tomorrow?”
+
+“Style this oversized T-shirt with clothes from my wardrobe.”
+
+“Find a nearby store that sells trousers matching my shirt.”
+
+Each recommendation should include:
+
+- Outfit composition.
+- Clothing item images.
+- Color combinations.
+- Shoes and accessories.
+- Styling explanation.
+- Weather suitability, when weather data is available.
+- Fit considerations.
+- Items already owned.
+- Missing items.
+- Estimated shopping cost based on actual listings.
+
+Generate multiple outfit options.
+
+Allow users to save, regenerate, edit and favorite outfits.
+
+The AI must prioritize existing wardrobe items before suggesting purchases.
+
+Use Gemini function calling or structured outputs to connect the AI with actual application functions, including wardrobe search, marketplace search, fit recommendations, weather lookup and nearby store discovery.
+
+The AI must not invent products, prices, locations or inventory.
+
+## 9. Multimodal AI fashion assistant
+
+Add an elegant, contextual AI assistant that is available throughout the application.
+
+Support:
+
+- Text conversations.
+- Photo uploads.
+- Camera-based clothing recognition.
+- Image-based product discovery.
+- Optional voice input and output using supported speech services.
+- English, Hindi, Kannada and Marathi where supported.
+
+When a user uploads a clothing image, identify likely attributes such as category, color, pattern, style and garment type.
+
+Allow corrections before saving AI-generated tags.
+
+Allow the assistant to find matching wardrobe items and recommend actual marketplace products.
+
+Require confirmation before the AI publishes listings, places orders, initiates payments, shares private information or performs other consequential actions.
+
+Keep conversations connected to the user's authorized account and allow users to delete their chat history.
+
+## 10. Real digital wardrobe
+
+Build a fully functional digital wardrobe.
+
+Users must be able to upload real photographs of:
+
+- T-shirts.
+- Shirts.
+- Jeans.
+- Trousers.
+- Dresses.
+- Jackets.
+- Hoodies.
+- Traditional clothing.
+- Shoes.
+- Watches.
+- Bags.
+- Accessories.
+
+Support camera capture, gallery uploads and multiple-image selection.
+
+Use Gemini vision capabilities to suggest clothing metadata.
+
+Add optional background removal through a supported image-processing service.
+
+Allow users to specify:
+
+- Product name.
+- Category.
+- Brand.
+- Color.
+- Material.
+- Actual garment measurements.
+- Size.
+- Season.
+- Purchase price.
+- Condition.
+- Purchase date.
+- Availability.
+
+Create filters, search, sorting and wardrobe collections.
+
+Add recently worn items, frequently worn items and unused items based on recorded usage.
+
+Suggest selling or renting unused clothing.
+
+Persist all wardrobe information and actual uploaded images in the authenticated user's account.
+
+## 11. AI Virtual Try-On
+
+Create a premium Virtual Try-On experience.
+
+Allow users to select or upload:
+
+- Their own consented photograph.
+- A garment from their wardrobe.
+- A garment from the marketplace.
+
+Use an available, supported image-generation or virtual try-on API to generate an illustrative preview.
+
+Preserve the user's identity and natural body proportions. Avoid unnecessary body alterations.
+
+Include:
+
+- Before and after comparison.
+- Garment selection.
+- Zoom.
+- Saved previews.
+- Try-on history.
+- Regeneration.
+- Clear image deletion controls.
+
+Clearly label generated previews as AI visualizations rather than guarantees of actual fit.
+
+If a suitable virtual try-on API is unavailable, build the interface and integration adapter, but mark the feature as awaiting configuration. Never pretend that a static overlay is a functional AI try-on system.
+
+## 12. Real Google Maps integration
+
+Replace any decorative, fake or static map with an actual interactive Google Maps implementation.
+
+Use Google Maps Platform with:
+
+- Maps JavaScript API.
+- Places API (New).
+- Geolocation.
+- Address autocomplete.
+- Routes API.
+- Geocoding when required.
+
+Start with Chickpet, Bengaluru, as the initial fashion discovery market, while supporting other locations across India.
+
+Allow users to:
+
+- Detect their current location with permission.
+- Manually search cities or neighborhoods.
+- Discover nearby thrift stores.
+- Discover boutiques.
+- Discover clothing rental shops.
+- Discover fashion markets.
+- Discover tailoring and alteration stores.
+- View actual map markers.
+- Zoom and move the map.
+- View available shop details.
+- Open directions.
+- View estimated route distance and travel duration.
+
+Create a premium split-screen desktop map interface and a compact mobile map interface with a draggable results bottom sheet.
+
+Include filters for distance, store category, rating, opening hours and available price information.
+
+Use actual Google Maps place IDs.
+
+Do not fabricate store names, ratings, opening hours, prices, product inventory or availability.
+
+Clearly distinguish Google Maps information from inventory provided directly by registered sellers.
+
+When specific thrift shops cannot be found, allow broader clothing-related searches and communicate the limitation.
+
+Use a restricted Maps browser key and appropriate server-side credentials for backend services. Preserve Google attribution and follow Maps Platform data-use requirements.
+
+Provide clear error states for denied location permission, missing API credentials, exhausted quota and unavailable services.
+
+## 13. Hyperlocal AI shopping experience
+
+Connect the AI Style Lab with Google Maps and the marketplace.
+
+When the AI identifies a missing wardrobe item:
+
+- Search actual marketplace inventory.
+- Filter by the user's budget, preferred fit and size.
+- Locate nearby registered sellers with matching products.
+- Display nearby relevant stores from Google Places.
+- Provide available route information.
+- Compare prices only when verified product-level pricing exists.
+
+For example, if a user owns a white shirt but needs black trousers, recommend matching products from real listings and relevant nearby stores.
+
+Do not imply that a physical store has the requested product unless its inventory confirms it.
+
+Allow users to contact registered sellers or open directions directly.
+
+## 14. Fully functional sell and rent marketplace
+
+Create an authentic peer-to-peer fashion marketplace.
+
+Provide a prominent “Sell an Item” action.
+
+Create a simple listing wizard containing:
+
+- Real product photo uploads.
+- Multiple product images.
+- Product title.
+- Brand.
+- Category.
+- Product description.
+- Original purchase price, when known.
+- Selling price.
+- Rental price per day.
+- Refundable deposit, if applicable.
+- Available sizes.
+- Actual garment length and width measurements.
+- Clothing condition.
+- Material.
+- Visible defects.
+- Available quantity.
+- Rental availability dates.
+- Approximate pickup location.
+- Delivery or pickup preferences.
+
+Allow users to sell, rent or offer both options.
+
+Use Gemini to help generate product descriptions, suggest categories and provide indicative prices based on available comparison data.
+
+Require sellers to review and approve AI suggestions before publishing.
+
+Build complete product detail pages with photo galleries, garment measurements, seller information, condition details, wishlist, reporting and contact functionality.
+
+Include listing management:
+
+- Edit listing.
+- Pause listing.
+- Delete listing.
+- Mark as sold.
+- Manage rental availability.
+- Manage inquiries.
+- View actual listing performance.
+
+Prevent double-booking of rental items through reliable database transactions.
+
+## 15. Shopping, rentals and payments
+
+Build a compact shopping experience with:
+
+- Search and filters.
+- Wishlist.
+- Shopping cart.
+- Size selection.
+- Address management.
+- Order summary.
+- Checkout.
+- Order history.
+- Rental booking calendar.
+- Rental return status.
+- Cancellation and refund information.
+
+Integrate a payment provider suitable for India, such as Razorpay, if configured and available.
+
+Start in payment test mode.
+
+Verify payment confirmations through the server and authenticated webhooks.
+
+Never mark orders as paid based solely on client-side success messages.
+
+For peer-to-peer marketplace payouts, implement the payment provider's approved marketplace settlement workflow if supported.
+
+Do not simulate real payments or claim that actual money has been transferred.
+
+Clearly display the status of payment integrations.
+
+## 16. Seller and local business dashboard
+
+Create a dedicated dashboard for fashion sellers, thrift shops and rental businesses.
+
+Include:
+
+- Store profile.
+- Real store photographs.
+- Business description.
+- Verified contact information.
+- Store location on Google Maps.
+- Product management.
+- Inventory management.
+- Rental scheduling.
+- Order management.
+- Customer inquiries.
+- Sales analytics.
+- Listing performance.
+
+Require appropriate verification before displaying a verified seller badge.
+
+Allow registered businesses to manage their own product inventory so the AI can make accurate local shopping recommendations.
+
+Keep store information and actual marketplace inventory synchronized.
+
+## 17. Useful additional features
+
+Implement these features progressively without overcrowding the main interface.
+
+### AI Outfit Calendar
+
+Plan outfits for college, interviews, parties, weddings and upcoming events.
+
+### Wardrobe Gap Finder
+
+Identify missing basic clothing items that could create additional outfits from clothes already owned.
+
+### AI Smart Search
+
+Allow queries such as “black oversized T-shirt under ₹500 near me” using natural-language search over actual listings.
+
+### Sustainability Dashboard
+
+Track recorded clothing reuse, resale and rentals. Clearly label any environmental impact estimates and explain their calculation.
+
+### Price Drop Alerts
+
+Notify users when saved marketplace products actually decrease in price.
+
+### AI Style Challenges
+
+Introduce voluntary outfit challenges and community inspiration, with public sharing controlled by users.
+
+### Smart Packing Assistant
+
+Generate packing suggestions based on destination, weather, travel duration and owned clothing.
+
+### Compare Products
+
+Compare actual products using price, condition, dimensions, material and size compatibility.
+
+### In-app Notifications
+
+Display order updates, seller replies, rental reminders, price changes and saved outfit reminders.
+
+## 18. Technical architecture and integrations
+
+Preserve the existing technical stack where practical.
+
+If architectural upgrades are needed, prefer:
+
+- React with TypeScript.
+- A maintainable full-stack framework supported by Google AI Studio.
+- Tailwind CSS.
+- Reusable accessible UI components.
+- Lucide icons.
+- Lightweight animation libraries.
+- Node.js server-side runtime.
+- Gemini API for multimodal AI.
+- Firebase Authentication.
+- Cloud Firestore.
+- Cloud Storage for Firebase or a supported secure object-storage service.
+- Google Maps Platform.
+- A supported weather API.
+- Razorpay or another appropriate payment integration.
+
+Use Firebase's native AI Studio integration where available.
+
+Create typed services and separate application logic for authentication, database access, media uploads, Gemini AI, maps, marketplace, weather, payments and notifications.
+
+Use server-side environment secrets for private credentials.
+
+Automatically configure supported integrations when authorized. Otherwise, provide exact setup instructions.
+
+Do not introduce unnecessary dependencies or incompatible framework migrations.
+
+## 19. Real database architecture
+
+Create a persistent database with properly structured collections or equivalent entities for:
+
+- Users.
+- Fit profiles.
+- Private user photographs.
+- Wardrobe items.
+- Outfits.
+- Marketplace listings.
+- Seller profiles.
+- Stores.
+- Inventory.
+- Orders.
+- Rentals.
+- Payments.
+- Conversations.
+- Wishlists.
+- Notifications.
+- Reviews.
+- Reports.
+- Sustainability events.
+
+Implement authenticated ownership checks, validated writes, timestamps, pagination and appropriate indexes.
+
+Store real uploaded image files in secure object storage rather than saving large base64 images inside database records.
+
+Use private access controls for personal photographs and body measurements.
+
+Allow only authorized sellers to update their listings and inventory.
+
+Prevent users from accessing another user's private wardrobe or measurements.
+
+## 20. Privacy, safety and reliability
+
+Design the application with privacy and security from the beginning.
+
+Include:
+
+- Explicit consent for camera, body-photo processing and location access.
+- Editable and deletable personal information.
+- Account and data deletion.
+- Secure image upload validation.
+- File size restrictions.
+- Appropriate age safeguards.
+- Private-by-default body photographs.
+- Marketplace reporting and moderation.
+- Block and report functionality.
+- Public seller locations that do not expose private home addresses.
+- API rate limiting.
+- Server-side input validation.
+- Secure authentication and database rules.
+- Protection against unauthorized access.
+
+Never expose Gemini API keys, payment credentials or other private secrets in frontend code.
+
+Do not automatically use personal photographs for model training or unrelated purposes.
+
+Use age-appropriate safeguards for younger users, particularly regarding photos, location, messaging and transactions.
+
+## 21. Mobile-first app experience
+
+Optimize the application for mobile devices first.
+
+Make it feel like a native fashion application.
+
+Implement:
+
+- Responsive layouts.
+- Compact bottom navigation.
+- Thumb-friendly controls.
+- Swipeable product galleries.
+- Mobile camera integration.
+- Touch-friendly filters.
+- Expandable bottom sheets.
+- Responsive maps.
+- Appropriate touch target sizes.
+- Progressive image loading.
+- Installable Progressive Web App functionality where supported.
+
+Ensure compatibility with Android, iOS, tablets and desktop browsers.
+
+Support light and dark mode.
+
+Do not allow horizontal overflow, overlapping text, inaccessible controls or broken layouts.
+
+## 22. Performance optimization
+
+Use lazy loading, route-level code splitting, compressed images, optimized queries, sensible caching and debounced search.
+
+Avoid unnecessary AI calls on every interaction.
+
+Use a fast, cost-efficient supported Gemini model for routine categorization and simple queries. Use more capable models only when needed.
+
+Display loading, success, error, empty and offline states consistently.
+
+Use API quotas, budget-aware limits and retry handling.
+
+The application should remain responsive even when AI services or Google Maps are temporarily unavailable.
+
+## 23. Strict functionality requirements
+
+This is not a static UI design task.
+
+Every visible button, form, tab, menu, filter and feature must perform its intended function or clearly communicate that configuration is required.
+
+Do not use fake API responses as actual results.
+
+Do not use hardcoded marketplace products as real inventory.
+
+Do not generate fabricated ratings, store details, order histories, user activity or body measurements.
+
+Demo data is allowed only in a clearly identified demonstration mode.
+
+Maintain real data persistence across page refreshes and account sessions.
+
+Create a developer-only integration status panel showing:
+
+- Gemini API status.
+- Firebase status.
+- Authentication status.
+- Database status.
+- Image storage status.
+- Google Maps status.
+- Weather API status.
+- Virtual Try-On status.
+- Payment status.
+
+Display accurate connection states, configuration requirements and useful error messages without exposing secrets.
+
+## 24. Testing and implementation priorities
+
+Implement the upgrade in the following order:
+
+Phase 1: Audit existing application, redesign the interface and optimize navigation.
+
+Phase 2: Implement real authentication, database, user profiles and image uploads.
+
+Phase 3: Integrate Gemini AI, digital wardrobe, personalized styling and fit recommendations.
+
+Phase 4: Implement real Google Maps and nearby store discovery.
+
+Phase 5: Build marketplace, seller dashboard, inventory, selling and rentals.
+
+Phase 6: Integrate configured payments, virtual try-on and additional intelligent features.
+
+Phase 7: Test, debug, optimize and prepare for deployment.
+
+Test actual user journeys, including:
+
+- Creating an account.
+- Uploading a profile picture.
+- Entering body measurements.
+- Uploading wardrobe clothing.
+- Generating an AI outfit.
+- Saving an outfit.
+- Finding actual nearby stores.
+- Publishing a clothing listing.
+- Editing a listing.
+- Searching available products.
+- Booking a rental.
+- Completing a test payment.
+- Reloading the application and verifying persistence.
+- Denying permissions and handling API failures.
+- Verifying that one account cannot access another account's private data.
+
+Fix all discovered critical errors before claiming implementation is complete.
+
+## 25. Final delivery expectations
+
+Deliver a visually stunning, compact, intelligent and highly usable ReWear AI 2.0 application.
+
+The result should combine:
+
+- Premium fashion design.
+- Personalized AI styling.
+- Real user photographs.
+- Real body measurements.
+- Smart size recommendations.
+- Digital wardrobe management.
+- Real Google Maps.
+- Hyperlocal fashion discovery.
+- Actual marketplace listings.
+- Clothing resale.
+- Clothing rentals.
+- Secure authentication.
+- Persistent databases.
+- Practical mobile usability.
+
+Do not stop after redesigning the homepage.
+
+Implement complete connected user flows across the existing application.
+
+Where an external integration requires manual authorization, credentials, billing or configuration, provide a clear setup checklist and leave the feature in an honest unconfigured state.
+
+At the end, provide a concise report of completed features, verified functionality, remaining configuration requirements, unresolved limitations and estimated API usage considerations.
+
+Begin by analyzing my existing ReWear AI application, then implement the upgrades directly within the project.

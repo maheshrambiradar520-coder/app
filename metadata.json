@@ -1,0 +1,6 @@
+{
+  "name": "ReWear AI",
+  "description": "Your Wardrobe. Reimagined. AI-powered digital wardrobe, outfit generator, smart gap finder, Chickpet thrift hub, clothing rentals, and wardrobe monetization.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

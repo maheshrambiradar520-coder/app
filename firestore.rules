@@ -1,0 +1,669 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net: Default-deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Core Primitives
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'maheshrambiradar520@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isOwner(userId) {
+      return isVerifiedUser() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isNonEmptyString(val, maxLen) {
+      return val is string && val.size() >= 1 && val.size() <= maxLen;
+    }
+
+    function isBoundedString(val, maxLen) {
+      return val is string && val.size() <= maxLen;
+    }
+
+    function isBoundedStringList(arr, maxItems) {
+      return arr is list && arr.size() <= maxItems && (arr.size() == 0 || arr[0] is string);
+    }
+
+    // Validation Blueprints (Anti-Update-Gap)
+    function isValidUser(data, userId) {
+      return data.keys().hasAll(['uid', 'displayName', 'role', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly([
+          'uid', 'displayName', 'email', 'photoURL', 'role', 'city', 'area',
+          'fashionGender', 'undertone', 'preferredFit', 'monthlyBudget',
+          'preferredStyles', 'language', 'themePreference', 'onboardingCompleted',
+          'createdAt', 'updatedAt'
+        ])
+        && data.uid == userId
+        && isValidId(data.uid)
+        && isNonEmptyString(data.displayName, 80)
+        && (!('email' in data) || isBoundedString(data.email, 160))
+        && (!('photoURL' in data) || isBoundedString(data.photoURL, 500))
+        && data.role in ['customer', 'seller', 'verified_store', 'admin']
+        && (!('city' in data) || isBoundedString(data.city, 64))
+        && (!('area' in data) || isBoundedString(data.area, 80))
+        && (!('fashionGender' in data) || data.fashionGender in ['Menswear', 'Womenswear', 'Gender-Fluid'])
+        && (!('undertone' in data) || data.undertone in ['Warm', 'Cool', 'Neutral'])
+        && (!('preferredFit' in data) || isBoundedString(data.preferredFit, 40))
+        && (!('monthlyBudget' in data) || (data.monthlyBudget is number && data.monthlyBudget >= 0 && data.monthlyBudget <= 1000000))
+        && (!('preferredStyles' in data) || isBoundedStringList(data.preferredStyles, 10))
+        && (!('language' in data) || data.language in ['en', 'hi', 'kn', 'mr'])
+        && (!('themePreference' in data) || data.themePreference in ['light', 'dark', 'system'])
+        && (!('onboardingCompleted' in data) || data.onboardingCompleted is bool)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidFitProfile(data, userId) {
+      return data.keys().hasAll(['userId', 'unit', 'fitPreference', 'photoConsentGranted', 'updatedAt'])
+        && data.keys().hasOnly([
+          'userId', 'unit', 'heightCm', 'weightKg', 'chestCm', 'waistCm', 'hipCm',
+          'shoulderCm', 'sleeveCm', 'inseamCm', 'neckCm', 'footLengthCm',
+          'fitPreference', 'photoConsentGranted', 'aiSilhouetteNotes', 'updatedAt'
+        ])
+        && data.userId == userId
+        && isValidId(data.userId)
+        && data.unit in ['cm', 'in']
+        && (!('heightCm' in data) || (data.heightCm is number && data.heightCm >= 80 && data.heightCm <= 260))
+        && (!('weightKg' in data) || (data.weightKg is number && data.weightKg >= 20 && data.weightKg <= 300))
+        && (!('chestCm' in data) || (data.chestCm is number && data.chestCm >= 40 && data.chestCm <= 200))
+        && (!('waistCm' in data) || (data.waistCm is number && data.waistCm >= 40 && data.waistCm <= 200))
+        && (!('hipCm' in data) || (data.hipCm is number && data.hipCm >= 40 && data.hipCm <= 200))
+        && (!('shoulderCm' in data) || (data.shoulderCm is number && data.shoulderCm >= 25 && data.shoulderCm <= 90))
+        && (!('sleeveCm' in data) || (data.sleeveCm is number && data.sleeveCm >= 30 && data.sleeveCm <= 120))
+        && (!('inseamCm' in data) || (data.inseamCm is number && data.inseamCm >= 40 && data.inseamCm <= 130))
+        && (!('neckCm' in data) || (data.neckCm is number && data.neckCm >= 25 && data.neckCm <= 70))
+        && (!('footLengthCm' in data) || (data.footLengthCm is number && data.footLengthCm >= 15 && data.footLengthCm <= 40))
+        && data.fitPreference in ['Slim', 'Regular', 'Relaxed', 'Oversized']
+        && data.photoConsentGranted is bool
+        && (!('aiSilhouetteNotes' in data) || isBoundedString(data.aiSilhouetteNotes, 1000))
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidWardrobeItem(data) {
+      return data.keys().hasAll([
+          'userId', 'name', 'category', 'color', 'formality', 'favorite', 'wornCount', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'userId', 'name', 'category', 'color', 'pattern', 'brand', 'size',
+          'formality', 'image', 'favorite', 'wornCount', 'occasions', 'styles',
+          'materialNote', 'lastWorn', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.userId)
+        && isNonEmptyString(data.name, 120)
+        && isNonEmptyString(data.category, 40)
+        && isNonEmptyString(data.color, 40)
+        && (!('pattern' in data) || isBoundedString(data.pattern, 40))
+        && (!('brand' in data) || isBoundedString(data.brand, 64))
+        && (!('size' in data) || isBoundedString(data.size, 24))
+        && data.formality in ['Casual', 'Smart Casual', 'Formal', 'Festive']
+        && (!('image' in data) || isBoundedString(data.image, 1200))
+        && data.favorite is bool
+        && data.wornCount is number && data.wornCount >= 0 && data.wornCount <= 10000
+        && (!('occasions' in data) || isBoundedStringList(data.occasions, 10))
+        && (!('styles' in data) || isBoundedStringList(data.styles, 10))
+        && (!('materialNote' in data) || isBoundedString(data.materialNote, 240))
+        && (!('lastWorn' in data) || isBoundedString(data.lastWorn, 24))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidOutfit(data) {
+      return data.keys().hasAll(['userId', 'title', 'occasion', 'style', 'itemIds', 'score', 'createdAt'])
+        && data.keys().hasOnly(['userId', 'title', 'occasion', 'style', 'itemIds', 'explanation', 'score', 'createdAt'])
+        && isValidId(data.userId)
+        && isNonEmptyString(data.title, 120)
+        && isNonEmptyString(data.occasion, 40)
+        && isNonEmptyString(data.style, 40)
+        && isBoundedStringList(data.itemIds, 10)
+        && (!('explanation' in data) || isBoundedString(data.explanation, 800))
+        && data.score is number && data.score >= 0 && data.score <= 100
+        && data.createdAt is timestamp;
+    }
+
+    function isValidListing(data) {
+      return data.keys().hasAll([
+          'sellerId', 'sellerName', 'name', 'category', 'condition', 'size',
+          'listingType', 'originalPrice', 'salePrice', 'pickupLocation', 'status',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'sellerId', 'sellerName', 'name', 'brand', 'category', 'condition', 'size',
+          'listingType', 'originalPrice', 'salePrice', 'rentalPricePerDay', 'deposit',
+          'description', 'pickupLocation', 'image', 'status', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.sellerId)
+        && isNonEmptyString(data.sellerName, 80)
+        && isNonEmptyString(data.name, 120)
+        && (!('brand' in data) || isBoundedString(data.brand, 64))
+        && isNonEmptyString(data.category, 48)
+        && isNonEmptyString(data.condition, 48)
+        && isNonEmptyString(data.size, 24)
+        && data.listingType in ['Sale', 'Rent', 'Sale & Rent']
+        && data.originalPrice is number && data.originalPrice >= 0 && data.originalPrice <= 5000000
+        && data.salePrice is number && data.salePrice >= 0 && data.salePrice <= 5000000
+        && (!('rentalPricePerDay' in data) || (data.rentalPricePerDay is number && data.rentalPricePerDay >= 0 && data.rentalPricePerDay <= 200000))
+        && (!('deposit' in data) || (data.deposit is number && data.deposit >= 0 && data.deposit <= 500000))
+        && (!('description' in data) || isBoundedString(data.description, 1200))
+        && isNonEmptyString(data.pickupLocation, 160)
+        && (!('image' in data) || isBoundedString(data.image, 1200))
+        && data.status in ['Active', 'Paused', 'Sold', 'Rented']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidStore(data) {
+      return data.keys().hasAll(['ownerId', 'name', 'storeType', 'address', 'city', 'verified', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly([
+          'ownerId', 'name', 'storeType', 'address', 'city', 'lat', 'lng',
+          'googlePlaceId', 'verified', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.ownerId)
+        && isNonEmptyString(data.name, 120)
+        && isNonEmptyString(data.storeType, 48)
+        && isNonEmptyString(data.address, 240)
+        && isNonEmptyString(data.city, 64)
+        && (!('lat' in data) || (data.lat is number && data.lat >= -90 && data.lat <= 90))
+        && (!('lng' in data) || (data.lng is number && data.lng >= -180 && data.lng <= 180))
+        && (!('googlePlaceId' in data) || isBoundedString(data.googlePlaceId, 200))
+        && data.verified is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidOrder(data) {
+      return data.keys().hasAll([
+          'buyerId', 'sellerId', 'itemTitles', 'totalAmount', 'deliveryAddress',
+          'paymentMode', 'status', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'buyerId', 'sellerId', 'itemTitles', 'totalAmount', 'deliveryAddress',
+          'paymentMode', 'status', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.buyerId)
+        && isValidId(data.sellerId)
+        && isBoundedStringList(data.itemTitles, 20)
+        && data.totalAmount is number && data.totalAmount >= 0 && data.totalAmount <= 5000000
+        && isNonEmptyString(data.deliveryAddress, 240)
+        && data.paymentMode in ['Cash on Delivery', 'Simulated Online Checkout (Demo)', 'unconfigured_demo', 'razorpay_test']
+        && data.status in ['Pending', 'Confirmed', 'Shipped', 'Completed', 'Cancelled']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidRental(data) {
+      return data.keys().hasAll([
+          'renterId', 'sellerId', 'productId', 'productName', 'size',
+          'pickupDate', 'returnDate', 'days', 'rentalFee', 'deposit',
+          'totalPayable', 'stage', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'renterId', 'sellerId', 'productId', 'productName', 'size',
+          'pickupDate', 'returnDate', 'days', 'rentalFee', 'deposit',
+          'totalPayable', 'stage', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.renterId)
+        && isValidId(data.sellerId)
+        && isValidId(data.productId)
+        && isNonEmptyString(data.productName, 120)
+        && isNonEmptyString(data.size, 24)
+        && isNonEmptyString(data.pickupDate, 20)
+        && isNonEmptyString(data.returnDate, 20)
+        && data.days is number && data.days >= 1 && data.days <= 30
+        && data.rentalFee is number && data.rentalFee >= 0 && data.rentalFee <= 500000
+        && data.deposit is number && data.deposit >= 0 && data.deposit <= 500000
+        && data.totalPayable is number && data.totalPayable >= 0 && data.totalPayable <= 1000000
+        && data.stage in ['Booked', 'Confirmed', 'Picked Up', 'Return Pending', 'Returned', 'Deposit Released', 'Cancelled']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidWishlist(data, userId) {
+      return data.keys().hasAll(['userId', 'itemIds', 'updatedAt'])
+        && data.keys().hasOnly(['userId', 'itemIds', 'updatedAt'])
+        && data.userId == userId
+        && isValidId(data.userId)
+        && isBoundedStringList(data.itemIds, 100)
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidNotification(data) {
+      return data.keys().hasAll(['userId', 'title', 'body', 'read', 'createdAt'])
+        && data.keys().hasOnly(['userId', 'title', 'body', 'read', 'createdAt'])
+        && isValidId(data.userId)
+        && isNonEmptyString(data.title, 120)
+        && isNonEmptyString(data.body, 400)
+        && data.read is bool
+        && data.createdAt is timestamp;
+    }
+
+    function isValidPlannedOutfit(data) {
+      return data.keys().hasAll(['userId', 'date', 'eventTitle', 'occasion', 'outfitId', 'worn', 'createdAt'])
+        && data.keys().hasOnly(['userId', 'date', 'eventTitle', 'occasion', 'outfitId', 'worn', 'createdAt'])
+        && isValidId(data.userId)
+        && isNonEmptyString(data.date, 20)
+        && isNonEmptyString(data.eventTitle, 120)
+        && isNonEmptyString(data.occasion, 40)
+        && isNonEmptyString(data.outfitId, 128)
+        && data.worn is bool
+        && data.createdAt is timestamp;
+    }
+
+    function isValidConversation(data) {
+      return data.keys().hasAll(['userId', 'title', 'lastMessage', 'language', 'updatedAt'])
+        && data.keys().hasOnly(['userId', 'title', 'lastMessage', 'language', 'updatedAt'])
+        && isValidId(data.userId)
+        && isNonEmptyString(data.title, 120)
+        && isBoundedString(data.lastMessage, 500)
+        && data.language in ['en', 'hi', 'kn', 'mr']
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidReport(data) {
+      return data.keys().hasAll(['reporterId', 'targetListingId', 'reason', 'status', 'createdAt'])
+        && data.keys().hasOnly(['reporterId', 'targetListingId', 'reason', 'status', 'createdAt'])
+        && isValidId(data.reporterId)
+        && isValidId(data.targetListingId)
+        && isNonEmptyString(data.reason, 400)
+        && data.status in ['Open', 'Reviewed', 'Resolved']
+        && data.createdAt is timestamp;
+    }
+
+    // 0. Connection health check path (read-only)
+    match /test/connection {
+      allow get: if true;
+      allow write: if false;
+    }
+
+    // 1. Admins Registry (never client-writable)
+    match /admins/{adminId} {
+      allow get: if isVerifiedUser() && isValidId(adminId) && request.auth.uid == adminId;
+      allow list, write: if false;
+    }
+
+    // 2. Users (PII-isolated: owner or admin ONLY)
+    match /users/{userId} {
+      allow get: if isVerifiedUser() && isValidId(userId) && (request.auth.uid == userId || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isVerifiedUser()
+        && isValidId(userId)
+        && isValidUser(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && (
+          (request.auth.uid == userId && incoming().role == 'customer') ||
+          isAdmin()
+        );
+      allow update: if isVerifiedUser()
+        && isValidId(userId)
+        && isValidUser(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          (
+            request.auth.uid == userId
+            && incoming().role == existing().role
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'displayName', 'email', 'photoURL', 'city', 'area', 'fashionGender',
+              'undertone', 'preferredFit', 'monthlyBudget', 'preferredStyles',
+              'language', 'themePreference', 'onboardingCompleted', 'updatedAt'
+            ])
+          ) ||
+          isAdmin()
+        );
+      allow delete: if isVerifiedUser() && isValidId(userId) && (request.auth.uid == userId || isAdmin());
+    }
+
+    // 3. Private Personal Fit Profiles (owner or admin ONLY)
+    match /fitProfiles/{userId} {
+      allow get: if isVerifiedUser() && isValidId(userId) && (request.auth.uid == userId || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isVerifiedUser()
+        && isValidId(userId)
+        && isValidFitProfile(incoming(), userId)
+        && incoming().updatedAt == request.time
+        && (request.auth.uid == userId || isAdmin());
+      allow update: if isVerifiedUser()
+        && isValidId(userId)
+        && isValidFitProfile(incoming(), userId)
+        && incoming().userId == existing().userId
+        && incoming().updatedAt == request.time
+        && (
+          (
+            request.auth.uid == userId
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'unit', 'heightCm', 'weightKg', 'chestCm', 'waistCm', 'hipCm',
+              'shoulderCm', 'sleeveCm', 'inseamCm', 'neckCm', 'footLengthCm',
+              'fitPreference', 'photoConsentGranted', 'aiSilhouetteNotes', 'updatedAt'
+            ])
+          ) ||
+          isAdmin()
+        );
+      allow delete: if isVerifiedUser() && isValidId(userId) && (request.auth.uid == userId || isAdmin());
+    }
+
+    // 4. Digital Wardrobe Items (strict owner isolation)
+    match /wardrobeItems/{itemId} {
+      allow get: if isVerifiedUser() && isValidId(itemId) && (existing().userId == request.auth.uid || isAdmin());
+      allow list: if isVerifiedUser() && existing().userId == request.auth.uid;
+      allow create: if isVerifiedUser()
+        && isValidId(itemId)
+        && isValidWardrobeItem(incoming())
+        && incoming().userId == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser()
+        && isValidId(itemId)
+        && isValidWardrobeItem(incoming())
+        && incoming().userId == existing().userId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          (
+            existing().userId == request.auth.uid
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'name', 'category', 'color', 'pattern', 'brand', 'size', 'formality',
+              'image', 'favorite', 'wornCount', 'occasions', 'styles',
+              'materialNote', 'lastWorn', 'updatedAt'
+            ])
+          ) ||
+          isAdmin()
+        );
+      allow delete: if isVerifiedUser() && isValidId(itemId) && (existing().userId == request.auth.uid || isAdmin());
+    }
+
+    // 5. Saved Outfits
+    match /outfits/{outfitId} {
+      allow get: if isVerifiedUser() && isValidId(outfitId) && (existing().userId == request.auth.uid || isAdmin());
+      allow list: if isVerifiedUser() && existing().userId == request.auth.uid;
+      allow create: if isVerifiedUser()
+        && isValidId(outfitId)
+        && isValidOutfit(incoming())
+        && incoming().userId == request.auth.uid
+        && incoming().createdAt == request.time;
+      allow update: if isVerifiedUser()
+        && isValidId(outfitId)
+        && isValidOutfit(incoming())
+        && incoming().userId == existing().userId
+        && incoming().createdAt == existing().createdAt
+        && (
+          (
+            existing().userId == request.auth.uid
+            && incoming().diff(existing()).affectedKeys().hasOnly(['title', 'explanation', 'itemIds', 'score'])
+          ) ||
+          isAdmin()
+        );
+      allow delete: if isVerifiedUser() && isValidId(outfitId) && (existing().userId == request.auth.uid || isAdmin());
+    }
+
+    // 6. Marketplace Listings (publicly readable only when Active)
+    match /marketplaceListings/{listingId} {
+      allow get: if isValidId(listingId) && (
+        existing().status == 'Active' || isOwner(existing().sellerId) || isAdmin()
+      );
+      allow list: if existing().status == 'Active' || (isVerifiedUser() && existing().sellerId == request.auth.uid);
+      allow create: if isVerifiedUser()
+        && isValidId(listingId)
+        && isValidListing(incoming())
+        && incoming().sellerId == request.auth.uid
+        && incoming().status == 'Active'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser()
+        && isValidId(listingId)
+        && isValidListing(incoming())
+        && incoming().sellerId == existing().sellerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          (
+            existing().sellerId == request.auth.uid
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'name', 'brand', 'category', 'condition', 'size', 'listingType',
+              'originalPrice', 'salePrice', 'rentalPricePerDay', 'deposit',
+              'description', 'pickupLocation', 'image', 'status', 'updatedAt'
+            ])
+          ) ||
+          isAdmin()
+        );
+      allow delete: if isVerifiedUser() && isValidId(listingId) && (existing().sellerId == request.auth.uid || isAdmin());
+    }
+
+    // 7. Registered Local Fashion Stores
+    match /stores/{storeId} {
+      allow get: if isValidId(storeId) && (existing().verified == true || isOwner(existing().ownerId) || isAdmin());
+      allow list: if existing().verified == true || (isVerifiedUser() && existing().ownerId == request.auth.uid);
+      allow create: if isVerifiedUser()
+        && isValidId(storeId)
+        && isValidStore(incoming())
+        && incoming().ownerId == request.auth.uid
+        && incoming().verified == false
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser()
+        && isValidId(storeId)
+        && isValidStore(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          (
+            existing().ownerId == request.auth.uid
+            && incoming().verified == existing().verified
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'name', 'storeType', 'address', 'city', 'lat', 'lng', 'googlePlaceId', 'updatedAt'
+            ])
+          ) ||
+          isAdmin()
+        );
+      allow delete: if isVerifiedUser() && isValidId(storeId) && (existing().ownerId == request.auth.uid || isAdmin());
+    }
+
+    // 8. Marketplace Orders (buyer, seller, or admin only; terminal state locked)
+    match /orders/{orderId} {
+      allow get: if isVerifiedUser() && isValidId(orderId) && (
+        existing().buyerId == request.auth.uid || existing().sellerId == request.auth.uid || isAdmin()
+      );
+      allow list: if isVerifiedUser() && (
+        existing().buyerId == request.auth.uid || existing().sellerId == request.auth.uid
+      );
+      allow create: if isVerifiedUser()
+        && isValidId(orderId)
+        && isValidOrder(incoming())
+        && incoming().buyerId == request.auth.uid
+        && incoming().status == 'Pending'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser()
+        && isValidId(orderId)
+        && isValidOrder(incoming())
+        && incoming().buyerId == existing().buyerId
+        && incoming().sellerId == existing().sellerId
+        && incoming().totalAmount == existing().totalAmount
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          (
+            !(existing().status in ['Completed', 'Cancelled']) && (
+              (existing().buyerId == request.auth.uid
+                && incoming().status == 'Cancelled'
+                && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])) ||
+              (existing().sellerId == request.auth.uid
+                && incoming().status in ['Confirmed', 'Shipped', 'Completed', 'Cancelled']
+                && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']))
+            )
+          ) ||
+          isAdmin()
+        );
+      allow delete: if isVerifiedUser() && isValidId(orderId) && isAdmin();
+    }
+
+    // 9. Fashion Rental Reservations (renter, seller, or admin only; terminal state locked)
+    match /rentals/{rentalId} {
+      allow get: if isVerifiedUser() && isValidId(rentalId) && (
+        existing().renterId == request.auth.uid || existing().sellerId == request.auth.uid || isAdmin()
+      );
+      allow list: if isVerifiedUser() && (
+        existing().renterId == request.auth.uid || existing().sellerId == request.auth.uid
+      );
+      allow create: if isVerifiedUser()
+        && isValidId(rentalId)
+        && isValidRental(incoming())
+        && incoming().renterId == request.auth.uid
+        && incoming().stage == 'Booked'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser()
+        && isValidId(rentalId)
+        && isValidRental(incoming())
+        && incoming().renterId == existing().renterId
+        && incoming().sellerId == existing().sellerId
+        && incoming().productId == existing().productId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          (
+            !(existing().stage in ['Deposit Released', 'Cancelled']) && (
+              (existing().renterId == request.auth.uid
+                && incoming().stage in ['Return Pending', 'Cancelled']
+                && incoming().diff(existing()).affectedKeys().hasOnly(['stage', 'updatedAt'])) ||
+              (existing().sellerId == request.auth.uid
+                && incoming().diff(existing()).affectedKeys().hasOnly(['stage', 'updatedAt']))
+            )
+          ) ||
+          isAdmin()
+        );
+      allow delete: if isVerifiedUser() && isValidId(rentalId) && isAdmin();
+    }
+
+    // 10. Wishlists (strictly private per user)
+    match /wishlists/{userId} {
+      allow get: if isVerifiedUser() && isValidId(userId) && (request.auth.uid == userId || isAdmin());
+      allow list: if false;
+      allow create: if isVerifiedUser()
+        && isValidId(userId)
+        && isValidWishlist(incoming(), userId)
+        && incoming().updatedAt == request.time
+        && (request.auth.uid == userId || isAdmin());
+      allow update: if isVerifiedUser()
+        && isValidId(userId)
+        && isValidWishlist(incoming(), userId)
+        && incoming().userId == existing().userId
+        && incoming().updatedAt == request.time
+        && (
+          (request.auth.uid == userId && incoming().diff(existing()).affectedKeys().hasOnly(['itemIds', 'updatedAt'])) ||
+          isAdmin()
+        );
+      allow delete: if isVerifiedUser() && isValidId(userId) && (request.auth.uid == userId || isAdmin());
+    }
+
+    // 11. Notifications (private per user)
+    match /notifications/{notificationId} {
+      allow get: if isVerifiedUser() && isValidId(notificationId) && (existing().userId == request.auth.uid || isAdmin());
+      allow list: if isVerifiedUser() && existing().userId == request.auth.uid;
+      allow create: if isVerifiedUser()
+        && isValidId(notificationId)
+        && isValidNotification(incoming())
+        && incoming().userId == request.auth.uid
+        && incoming().createdAt == request.time;
+      allow update: if isVerifiedUser()
+        && isValidId(notificationId)
+        && isValidNotification(incoming())
+        && incoming().userId == existing().userId
+        && incoming().createdAt == existing().createdAt
+        && (
+          (existing().userId == request.auth.uid && incoming().diff(existing()).affectedKeys().hasOnly(['read'])) ||
+          isAdmin()
+        );
+      allow delete: if isVerifiedUser() && isValidId(notificationId) && (existing().userId == request.auth.uid || isAdmin());
+    }
+
+    // 12. Planned Outfits Calendar
+    match /plannedOutfits/{entryId} {
+      allow get: if isVerifiedUser() && isValidId(entryId) && (existing().userId == request.auth.uid || isAdmin());
+      allow list: if isVerifiedUser() && existing().userId == request.auth.uid;
+      allow create: if isVerifiedUser()
+        && isValidId(entryId)
+        && isValidPlannedOutfit(incoming())
+        && incoming().userId == request.auth.uid
+        && incoming().createdAt == request.time;
+      allow update: if isVerifiedUser()
+        && isValidId(entryId)
+        && isValidPlannedOutfit(incoming())
+        && incoming().userId == existing().userId
+        && incoming().createdAt == existing().createdAt
+        && (
+          (existing().userId == request.auth.uid && incoming().diff(existing()).affectedKeys().hasOnly(['date', 'eventTitle', 'occasion', 'outfitId', 'worn'])) ||
+          isAdmin()
+        );
+      allow delete: if isVerifiedUser() && isValidId(entryId) && (existing().userId == request.auth.uid || isAdmin());
+    }
+
+    // 13. Private AI Stylist Conversations
+    match /conversations/{conversationId} {
+      allow get: if isVerifiedUser() && isValidId(conversationId) && (existing().userId == request.auth.uid || isAdmin());
+      allow list: if isVerifiedUser() && existing().userId == request.auth.uid;
+      allow create: if isVerifiedUser()
+        && isValidId(conversationId)
+        && isValidConversation(incoming())
+        && incoming().userId == request.auth.uid
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser()
+        && isValidId(conversationId)
+        && isValidConversation(incoming())
+        && incoming().userId == existing().userId
+        && incoming().updatedAt == request.time
+        && (
+          (existing().userId == request.auth.uid && incoming().diff(existing()).affectedKeys().hasOnly(['title', 'lastMessage', 'language', 'updatedAt'])) ||
+          isAdmin()
+        );
+      allow delete: if isVerifiedUser() && isValidId(conversationId) && (existing().userId == request.auth.uid || isAdmin());
+    }
+
+    // 14. Listing Moderation Reports
+    match /reports/{reportId} {
+      allow get: if isVerifiedUser() && isValidId(reportId) && (existing().reporterId == request.auth.uid || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isVerifiedUser()
+        && isValidId(reportId)
+        && isValidReport(incoming())
+        && incoming().reporterId == request.auth.uid
+        && incoming().status == 'Open'
+        && incoming().createdAt == request.time;
+      allow update: if isVerifiedUser()
+        && isValidId(reportId)
+        && isValidReport(incoming())
+        && incoming().reporterId == existing().reporterId
+        && incoming().createdAt == existing().createdAt
+        && isAdmin();
+      allow delete: if isVerifiedUser() && isValidId(reportId) && isAdmin();
+    }
+  }
+}

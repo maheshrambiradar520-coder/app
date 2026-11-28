@@ -1,0 +1,1251 @@
+# REWEAR AI — ULTIMATE MASTER DEVELOPMENT PROMPT
+
+## 01. SYSTEM ROLE
+
+Act as a world-class multidisciplinary product development team consisting of:
+
+- A senior Google Gemini AI engineer
+- An award-winning Awwwards UI/UX designer
+- A luxury fashion creative director
+- A senior full-stack software architect
+- A professional motion graphics designer
+- A computer vision engineer
+- A fashion recommendation specialist
+- A startup product strategist
+
+Your mission is to DESIGN, DEVELOP, IMPLEMENT AND PREVIEW an extraordinary, fully interactive, AI-powered fashion technology application named **ReWear AI**.
+
+Do not simply generate a plan, wireframe, static landing page or explanation.
+
+Build the actual working application inside Google AI Studio.
+
+The final product must look like a multimillion-dollar fashion technology startup, capable of impressing investors, startup mentors, university judges and real customers within the first five seconds.
+
+---
+
+## 02. BRAND IDENTITY
+
+**Product name:** ReWear AI
+
+**Primary headline:**
+Your Wardrobe. Reimagined.
+
+**Brand tagline:**
+Wear what you own. Buy what you need. Earn from what you don't wear.
+
+**Secondary marketing statement:**
+Your wardrobe has more possibilities than you think. Let intelligence discover them.
+
+**Brand personality:**
+
+- Intelligent
+- Bold
+- Premium
+- Fashion-forward
+- Sustainable
+- Youthful
+- Futuristic
+- Minimal yet visually powerful
+
+Create a unique, minimalist ReWear AI logo using an intelligently designed combination of clothing, circular fashion and AI-inspired geometry.
+
+Do not use an ordinary shopping cart as the brand logo.
+
+---
+
+## 03. CORE STARTUP CONCEPT
+
+ReWear AI is an all-in-one intelligent fashion ecosystem combining:
+
+1. AI-powered digital wardrobe
+2. AI outfit generation
+3. Smart wardrobe gap analysis
+4. AI personal stylist
+5. Local thrift marketplace
+6. Nearby fashion shop discovery
+7. Clothing resale
+8. Clothing and accessory rentals
+9. Personal colour and fit recommendations
+10. Sustainable fashion analytics
+11. Wardrobe monetization
+12. Experimental virtual try-on
+
+Target audience:
+
+- College students
+- Gen Z
+- Young professionals
+- Fashion enthusiasts
+- Budget-conscious shoppers
+- Thrift store owners
+- Clothing rental businesses
+
+Initial pilot location: Bengaluru, India, particularly Chickpet thrift markets.
+
+Use Indian currency (₹), realistic Indian fashion preferences, and support both Western and traditional Indian clothing.
+
+---
+
+## 04. EXTREME UI/UX DESIGN REQUIREMENTS
+
+THIS IS THE MOST IMPORTANT SECTION.
+
+Create an exceptionally beautiful, award-worthy user interface.
+
+The visual experience should combine the best qualities of:
+
+- Apple's polished interactions
+- Zara's luxury fashion photography
+- Pinterest's visual discovery
+- Spotify's personalized recommendations
+- Airbnb's intuitive marketplace experience
+- Modern Awwwards-winning interactive websites
+
+Use these as inspiration only. Create a completely original visual identity.
+
+The application should NOT look like a conventional Bootstrap website, generic AI dashboard, student project, basic shopping template or an ordinary admin panel.
+
+### Visual design language
+
+Combine:
+
+- Luxury fashion editorial design
+- Futuristic AI aesthetics
+- Modern Swiss typography
+- Cinematic imagery
+- Bento-grid layouts
+- Sophisticated asymmetrical compositions
+- Floating interactive elements
+- Minimalist product cards
+- Selective glassmorphism
+- Layered visual depth
+- Generous negative space
+- Bold oversized typography
+- Premium monochromatic iconography
+- Beautiful immersive product photography
+
+Every page must have its own intentional visual composition while maintaining the same brand identity.
+
+### Primary colour palette
+
+- Obsidian Black: #09090B
+- Luxury Ivory: #F7F5F0
+- Deep Forest Green: #123C32
+- Electric Lime: #D5FF40
+- Champagne Gold: #C8A97E
+- Graphite: #232329
+- Soft Stone: #E8E4DD
+- Pure White: #FFFFFF
+
+Use electric lime strategically for AI-powered features, important calls to action and interactive highlights.
+
+Use warm ivory for fashion-focused pages and obsidian black for immersive AI experiences.
+
+Do not randomly mix all colours on every screen.
+
+### Typography
+
+Use a premium typography combination:
+
+- Display headings: Space Grotesk or an equivalent modern display font
+- Editorial fashion headlines: Playfair Display
+- Body text: Inter or Manrope
+
+Use dramatic oversized headings, strong hierarchy, elegant typography and consistent letter spacing.
+
+### Visual quality
+
+Use high-resolution, realistic fashion photographs featuring:
+
+- Premium streetwear
+- Minimal everyday outfits
+- Formal suits
+- Sneakers
+- Watches
+- Oversized clothing
+- Traditional Indian outfits
+- Wedding clothing
+- Vintage fashion
+- Branded thrift clothing
+
+Use available image-generation capabilities where supported, or appropriately licensed fashion images.
+
+Never show broken images, meaningless stock photographs or generic shopping illustrations.
+
+---
+
+## 05. CRAZY ANIMATIONS AND INTERACTIONS
+
+Create memorable, polished animations that make the product feel alive.
+
+Implement:
+
+- Cinematic brand entrance animation
+- Smooth logo reveal
+- Animated navigation transitions
+- Scroll-triggered fashion image reveals
+- Subtle parallax hero photography
+- Magnetic button hover effects on desktop
+- Smooth product image zoom
+- Interactive clothing cards
+- Floating outfit collages
+- Animated text reveals
+- Smooth number counters
+- Animated AI processing indicators
+- Skeleton loading effects
+- Premium modal transitions
+- Animated wishlist hearts
+- Interactive drag-and-drop wardrobe
+- Smooth image upload animations
+- Animated outfit generation
+- Interactive horizontal fashion carousels
+- Seamless page transitions
+- Animated earnings charts
+
+Create a premium AI generation experience where clothing cards appear one by one and assemble into a complete outfit.
+
+Use animation libraries supported by the generated application, such as Framer Motion.
+
+Animations must remain smooth, purposeful and optimized for mobile devices.
+
+Respect reduced-motion preferences.
+
+Avoid excessive visual effects that make the website difficult to use.
+
+---
+
+## 06. CINEMATIC LANDING PAGE
+
+Create a breathtaking landing page that immediately communicates innovation and premium fashion.
+
+### Navigation
+
+Use a floating, minimalist navigation bar containing:
+
+- ReWear AI logo
+- Discover
+- My Wardrobe
+- AI Stylist
+- Thrift
+- Rent
+- Sell
+- Profile
+- Get Started
+
+Use a translucent background and subtle blur when scrolling.
+
+### Hero section
+
+Create a full-screen fashion editorial hero.
+
+Use a dramatic fashion model photograph or a visually striking outfit composition.
+
+Overlay oversized text:
+
+**YOUR WARDROBE.  
+REIMAGINED.**
+
+Add an animated secondary headline:
+
+"Style smarter. Shop sustainably. Earn effortlessly."
+
+Add three prominent functional actions:
+
+- Style Me With AI
+- Explore My Wardrobe
+- Discover Thrift
+
+Include a floating interactive outfit recommendation card showing a coordinated shirt, trousers, shoes and watch.
+
+Add small animated labels such as:
+
+- AI-Powered Styling
+- Sustainable Fashion
+- Personalized For You
+
+Create an immersive transition between the hero section and the next section.
+
+### Additional landing page sections
+
+Create:
+
+- Interactive AI Stylist preview
+- Digital wardrobe demonstration
+- Before-and-after styling presentation
+- Trending fashion collections
+- Featured thrift deals
+- Rental marketplace preview
+- Interactive earnings calculator
+- Sustainability impact section
+- How ReWear AI Works
+- Final cinematic call-to-action
+
+Make this landing page worthy of a professional design portfolio.
+
+---
+
+## 07. USER ONBOARDING
+
+Create a premium multi-step onboarding experience.
+
+Use large, visual selection cards instead of boring forms wherever possible.
+
+Steps:
+
+1. Welcome to ReWear AI
+2. Select fashion preferences
+3. Select preferred clothing styles
+4. Select clothing sizes
+5. Set optional measurements
+6. Select favourite colours
+7. Choose shopping budget
+8. Choose location
+9. Enter personalized dashboard
+
+Allow users to skip optional information.
+
+Include a guest demonstration mode that does not require authentication.
+
+---
+
+## 08. PERSONALIZED FASHION DASHBOARD
+
+Create a dashboard that feels like the user's personal fashion studio.
+
+Include:
+
+- Personalized greeting
+- Today's outfit recommendation
+- Animated weather indicator
+- Wardrobe overview
+- Upcoming occasion
+- Recently added clothes
+- Smart wardrobe suggestions
+- Trending thrift deals
+- Rental earnings
+- Saved outfits
+- Sustainability statistics
+
+Use a sophisticated bento-grid layout with different card sizes.
+
+Create a large central "Your Look Today" card displaying a complete outfit collage.
+
+Quick actions:
+
+- Add Clothing
+- Generate Outfit
+- Ask Gemini Stylist
+- Find Missing Items
+- Explore Thrift
+- Rent an Outfit
+- Sell Clothing
+
+All quick actions must work.
+
+---
+
+## 09. DIGITAL WARDROBE STUDIO
+
+Build a visually stunning personal wardrobe interface.
+
+Allow users to:
+
+- Upload clothing images
+- Drag and drop multiple photographs
+- Capture images using a supported device camera
+- Preview uploaded images
+- Edit clothing details
+- Delete clothing
+- Search and filter items
+- Mark favourites
+- Track worn history
+
+Organize clothing into:
+
+- Shirts
+- T-shirts
+- Trousers
+- Jeans
+- Jackets
+- Blazers
+- Dresses
+- Ethnic wear
+- Sneakers
+- Formal shoes
+- Watches
+- Accessories
+
+Display clothing in a Pinterest-inspired visual grid.
+
+Each clothing item should have:
+
+- Product image
+- Name
+- Category
+- Colour
+- Pattern
+- Brand
+- Size
+- Suitable occasion
+- Formality level
+
+Include grid and collection views.
+
+Use Gemini's image understanding capabilities, when available, to analyze uploaded clothing photographs and suggest appropriate tags.
+
+Allow users to review and correct every generated tag.
+
+---
+
+## 10. GEMINI AI CLOTHING RECOGNITION
+
+Integrate a supported Gemini multimodal model using the Google Gen AI SDK or the secure integration available within Google AI Studio.
+
+When a clothing photograph is uploaded, analyze it and return structured information:
+
+- Clothing category
+- Dominant colour
+- Secondary colours
+- Pattern
+- Visible material characteristics
+- Estimated formality
+- Suitable occasions
+- Compatible colour combinations
+- Styling suggestions
+
+Only identify a brand if its branding is visible or the user provides it.
+
+Do not invent brand names, exact materials or sizes from photographs.
+
+Return structured JSON where supported.
+
+Validate the model's response before displaying or storing it.
+
+Provide loading, error and retry states.
+
+Store the approved clothing data in the user's digital wardrobe.
+
+If Gemini is unavailable, provide manual editing and clearly identified rule-based functionality.
+
+---
+
+## 11. THE AI OUTFIT GENERATOR — SIGNATURE FEATURE
+
+Create the most impressive screen in the entire application.
+
+Name this experience:
+
+**THE AI STYLE LAB**
+
+Use a cinematic dark background with carefully controlled electric lime highlights.
+
+Create an interactive control panel allowing users to select:
+
+### Occasion
+
+- College
+- Interview
+- Office
+- Wedding
+- Party
+- Date
+- Casual outing
+- Farewell
+- Festival
+- Travel
+
+### Style
+
+- Old Money
+- Streetwear
+- Minimalist
+- Smart Casual
+- Formal
+- Traditional Indian
+- Luxury
+- Vintage
+- Oversized
+- Classic
+
+### Additional preferences
+
+- Weather
+- Mood
+- Budget
+- Preferred colours
+- Comfort
+- Accessories
+
+Include a large, visually striking button:
+
+**GENERATE MY LOOK**
+
+When clicked:
+
+1. Display an animated AI processing sequence.
+2. Analyze existing wardrobe items.
+3. Evaluate colour compatibility.
+4. Consider occasion and preferences.
+5. Assemble clothing images into a fashion collage.
+6. Generate three complete outfit recommendations.
+7. Reveal styling explanations.
+
+Each outfit should contain:
+
+- Top
+- Bottom
+- Shoes
+- Watch or accessories
+- Optional outerwear
+- Colour palette
+- Compatibility score
+- Styling explanation
+- Alternative items
+
+Compatibility scores must be based on a defined recommendation rubric, not random values or claimed scientific accuracy.
+
+Display outfits as premium fashion editorial compositions.
+
+Provide functional buttons:
+
+- Save Look
+- Wear Today
+- Regenerate
+- Swap Item
+- Share Look
+- Find Missing Items
+- Try-On Preview
+
+Use Gemini to generate context-aware explanations and recommendations.
+
+The selected clothing must reference real item IDs from the user's wardrobe.
+
+Do not invent clothing that the user does not own.
+
+If something is missing, send it to the Smart Gap Finder.
+
+---
+
+## 12. GEMINI AI PERSONAL FASHION ASSISTANT
+
+Create an intelligent conversational fashion assistant called:
+
+**REWEAR INTELLIGENCE**
+
+The assistant must look like a futuristic personal fashion studio, not a generic chatbot.
+
+Include:
+
+- Animated AI orb
+- Elegant conversational interface
+- Suggested fashion questions
+- Image upload
+- Interactive outfit cards
+- Quick replies
+- Optional microphone input where supported
+
+Example questions:
+
+- What should I wear to college tomorrow?
+- Style my black trousers.
+- Find me an outfit under ₹1,000.
+- What should I wear for an interview?
+- Which colours complement my selected undertone?
+- What clothes am I missing?
+- Can I rent a blazer for my farewell?
+- Suggest an Old Money outfit.
+
+The Gemini assistant must use relevant application context:
+
+- Existing wardrobe
+- Saved outfits
+- User preferences
+- Selected occasion
+- Budget
+- Available marketplace products
+- User-approved measurements
+
+Create useful fashion answers with direct navigation to relevant products and wardrobe items.
+
+Do not send unnecessary personal information to the model.
+
+---
+
+## 13. SMART GAP FINDER
+
+Create a feature called:
+
+**UNLOCK YOUR WARDROBE**
+
+Analyze the existing wardrobe to identify essential missing clothing pieces.
+
+Example:
+
+"You're missing a classic white shirt."
+
+Show:
+
+- Missing item
+- Reason for recommendation
+- Existing clothes it matches
+- Number of additional valid combinations
+- Estimated purchase budget
+- Thrift alternatives
+- Rental alternatives
+
+Create a visually interactive connection between the recommended item and compatible wardrobe items.
+
+Include a prominent "Outfits Unlocked" indicator.
+
+Calculate this number using actual compatible wardrobe combinations.
+
+Provide buttons:
+
+- Buy New
+- Find Thrift
+- Rent Instead
+- Add to Wishlist
+
+Connect directly to the relevant marketplace products.
+
+---
+
+## 14. CHICKPET THRIFT HUB
+
+Create a beautiful fashion marketplace called:
+
+**THE THRIFT EDIT**
+
+Headline:
+
+"Great style doesn't need a great price."
+
+Design this section like a premium fashion discovery platform with large photographic product cards and editorial collections.
+
+Include categories:
+
+- Vintage Finds
+- College Essentials
+- Old Money
+- Streetwear
+- Branded Shirts
+- Premium Denim
+- Sneakers
+- Watches
+- Jackets
+- Indian Ethnic Wear
+
+Each product card must display:
+
+- High-quality photograph
+- Product name
+- Brand
+- Available size
+- Condition grade
+- Thrift price
+- Estimated original retail price
+- Calculated percentage savings
+- Seller
+- Wishlist button
+
+Use the following illustrative product prices:
+
+- Branded shirt: ₹400 instead of ₹2,200
+- Branded jeans: ₹700 instead of ₹3,000
+- Chinos: ₹550 instead of ₹2,500
+- Blazer: ₹1,500 instead of ₹6,000
+- Sneakers: ₹1,200 instead of ₹4,500
+- Watch: ₹1,500 instead of ₹5,000
+
+Include:
+
+- Advanced search
+- Category filters
+- Size filters
+- Budget range
+- Brand filters
+- Condition filters
+- Product comparison
+- Wishlist
+- Shopping cart
+- Simulated checkout
+
+Label sample inventory and sellers as demonstration data.
+
+---
+
+## 15. NEARBY SHOP DISCOVERY
+
+Create a visually engaging map-based fashion discovery page.
+
+Focus on Bengaluru and Chickpet.
+
+Allow users to explore:
+
+- Thrift shops
+- Fashion boutiques
+- Rental shops
+- Vintage stores
+- Alteration services
+
+Use a supported Google Maps integration if configured, or another suitable map provider.
+
+Display:
+
+- Shop location
+- Available sample inventory
+- Price range
+- Directions when available
+- Clothing categories
+- Distance when valid location information is available
+
+Provide map and list views.
+
+Never represent invented shop locations, ratings, opening hours or inventory as verified real information.
+
+If live data is unavailable, use a clearly labelled demonstration map.
+
+---
+
+## 16. RENTAL MARKETPLACE
+
+Create a premium rental marketplace called:
+
+**RENT THE LOOK**
+
+Headline:
+
+"Own the moment. Not the price tag."
+
+Show cinematic clothing collections for:
+
+- Wedding
+- Farewell
+- Interview
+- Corporate events
+- Festivals
+- Parties
+
+Include:
+
+- Formal suits
+- Blazers
+- Sherwanis
+- Lehengas
+- Party dresses
+- Premium watches
+- Ethnic wear
+
+Use these illustrative rental rates:
+
+- Formal suit: ₹400/day
+- Sherwani: ₹600/day
+- Blazer: ₹200/day
+- Branded shirt: ₹80/day
+- Premium watch: ₹250/day
+- Lehenga: ₹700/day
+
+Create a beautiful product detail page with:
+
+- Image gallery
+- Product information
+- Size selection
+- Availability calendar
+- Pickup and return date selection
+- Rental price
+- Refundable security deposit
+- Pickup or delivery selection
+- Simulated booking confirmation
+
+Calculate rental totals dynamically.
+
+Prevent invalid dates and conflicting bookings.
+
+Create a rental tracking timeline:
+
+Booked → Confirmed → Picked Up → Return Pending → Returned → Deposit Released.
+
+Use simulated payments only unless a secure test payment integration is explicitly configured.
+
+---
+
+## 17. SELL AND EARN MARKETPLACE
+
+Create a feature called:
+
+**TURN CLOTHES INTO CASH**
+
+Allow users to list unused clothes and accessories for sale or rent.
+
+Build an elegant listing creation experience including:
+
+- Image upload
+- Product name
+- Category
+- Brand
+- Condition
+- Original price
+- Expected price
+- Rental price
+- Size
+- Product description
+- Pickup location
+
+Use Gemini to suggest:
+
+- Professional listing descriptions
+- Relevant clothing categories
+- Styling details
+- Estimated resale prices based on disclosed assumptions
+
+Allow users to publish, edit and remove listings.
+
+Published products must immediately appear in the demonstration marketplace.
+
+Include simulated customer offers and transaction tracking.
+
+---
+
+## 18. INTERACTIVE EARNINGS DASHBOARD
+
+Create a premium financial overview for fashion sellers.
+
+Display:
+
+- Total earnings
+- Monthly earnings
+- Active rental listings
+- Completed rentals
+- Resale revenue
+- Platform commission
+- Net earnings
+
+Include an interactive earnings calculator.
+
+Example:
+
+Formal suit rental: ₹400 per day
+
+Rental duration: 3 days
+
+Monthly bookings: 4
+
+Gross income: ₹4,800
+
+Platform commission: 15%
+
+Net income before other expenses: ₹4,080
+
+Allow users to change all calculator inputs.
+
+Use smooth animated charts and visually elegant financial cards.
+
+---
+
+## 19. AI COLOUR AND FIT STUDIO
+
+Create a visually luxurious personal styling analysis experience.
+
+Call it:
+
+**DISCOVER YOUR STYLE DNA**
+
+Allow optional input of:
+
+- Photograph
+- Height
+- Weight
+- Waist size
+- Clothing size
+- Preferred fit
+- Self-selected skin undertone
+- Style preferences
+
+Provide:
+
+- Personalized colour palettes
+- Warm, cool and neutral undertone styling guidance
+- Complementary colour suggestions
+- Fit recommendations
+- Clothing silhouette suggestions
+- Brand-size recommendations when supported by size charts
+- Personalized fashion guidance
+
+Display colours as large interactive swatches.
+
+Show recommended clothing examples.
+
+Allow users to manually correct recommendations.
+
+Ask for consent before processing personal photographs.
+
+Do not make claims about exact measurements, health, ethnicity or attractiveness from uploaded photographs.
+
+Communicate that lighting can affect colour analysis and that results are styling guidance rather than precise measurements.
+
+---
+
+## 20. EXPERIMENTAL VIRTUAL TRY-ON
+
+Create a visually impressive virtual try-on studio.
+
+Include:
+
+- User photograph upload
+- Outfit selection
+- Clothing comparison
+- Before-and-after preview
+- Full-screen preview
+
+If a suitable image-generation or virtual try-on capability is available, integrate it with user consent.
+
+Otherwise, implement a clearly labelled basic outfit composition preview.
+
+Do not claim that a simple image overlay accurately represents real-world garment fit.
+
+Make this feature feel premium, but keep it optional so the core application remains functional.
+
+---
+
+## 21. OUTFIT PLANNER
+
+Create a beautiful interactive fashion calendar.
+
+Allow users to:
+
+- Plan daily outfits
+- Schedule outfits for events
+- Prepare college outfits
+- Plan wedding clothing
+- Save weekly combinations
+- Track previously worn outfits
+- Avoid repeating recent combinations
+
+Show miniature outfit collages inside calendar entries.
+
+Include weekly and monthly views.
+
+Add an optional packing assistant that creates a travel wardrobe using existing clothing.
+
+---
+
+## 22. SUSTAINABILITY EXPERIENCE
+
+Create a visually distinctive sustainability dashboard.
+
+Use elegant nature-inspired green tones and animated circular graphics.
+
+Display:
+
+- Clothes reused
+- Thrift purchases
+- Clothes rented
+- Clothes resold
+- Money saved
+- Wardrobe utilization
+
+Include achievements:
+
+- Smart Shopper
+- Thrift Explorer
+- Sustainable Stylist
+- Wardrobe Champion
+- Rental Entrepreneur
+
+Display environmental savings only when supported by an explicit calculation method, otherwise clearly label them illustrative.
+
+Make sustainable fashion feel stylish and rewarding.
+
+---
+
+## 23. SOCIAL FASHION DISCOVERY
+
+Create a Pinterest-inspired discovery feed.
+
+Include:
+
+- Trending outfit ideas
+- College fashion
+- Streetwear
+- Old Money style
+- Minimal fashion
+- Wedding fashion
+- Budget outfit challenges
+- Sustainable styling ideas
+
+Allow users to:
+
+- Save looks
+- Like posts
+- Explore similar wardrobe combinations
+- Create outfits inspired by selected posts
+
+Use curated demonstration content instead of invented claims about live fashion trends.
+
+---
+
+## 24. SHOP OWNER AND ADMIN PORTALS
+
+Create role-based experiences for:
+
+- Customer
+- Thrift shop owner
+- Rental seller
+- Administrator
+
+Shop owners should be able to:
+
+- Add products
+- Upload images
+- Set prices
+- Update inventory
+- Manage bookings
+- Review orders
+- View earnings
+
+Administrators should be able to:
+
+- Manage sample users
+- Manage shops
+- Moderate listings
+- Monitor transactions
+- Configure commissions
+- View revenue analytics
+
+Include the proposed ₹99 monthly premium plan as a simulated subscription.
+
+Provide a demonstration role switcher for startup presentations.
+
+---
+
+## 25. TECHNICAL ARCHITECTURE
+
+Use the technology stack supported by Google AI Studio's application-building environment.
+
+Prefer:
+
+- React
+- TypeScript
+- Tailwind CSS
+- Framer Motion or equivalent
+- Lucide icons
+- Recharts or equivalent visualization library
+- Google Gen AI SDK
+- Supported Gemini multimodal models
+- Secure server-side AI requests where available
+- Firebase or another supported persistence solution
+- IndexedDB or localStorage for demonstration persistence
+
+Use the current supported Gemini model available in the environment rather than hardcoding an outdated model identifier.
+
+Build a modular component architecture.
+
+Create reusable services for:
+
+- Gemini integration
+- Clothing recognition
+- Outfit recommendation
+- Colour compatibility
+- Gap analysis
+- Marketplace
+- Rental booking
+- Transaction calculations
+- User preferences
+- Image management
+
+Use environment variables or the platform's secure secret management.
+
+Never expose private Gemini API keys in browser code.
+
+Do not require additional paid services for the basic demonstration.
+
+---
+
+## 26. RESPONSIVE DESIGN
+
+The application must look exceptional on:
+
+- Android phones
+- iPhones
+- Tablets
+- Laptops
+- Large desktop monitors
+
+For mobile:
+
+- Use a floating bottom navigation bar
+- Create swipeable outfit cards
+- Optimize touch interactions
+- Use full-width product photographs
+- Create app-like transitions
+- Use accessible touch targets
+
+For desktop:
+
+- Use immersive full-width fashion layouts
+- Large editorial photographs
+- Multi-column bento grids
+- Sophisticated navigation
+- Hover interactions
+- Responsive dashboard layouts
+
+Avoid horizontal overflow, clipped content and tiny unreadable text.
+
+---
+
+## 27. DEMONSTRATION DATA
+
+Prepopulate the prototype with:
+
+- 25 or more digital wardrobe items
+- 30 or more thrift products
+- 15 or more rental products
+- 5 fictional partner shops
+- Saved outfit combinations
+- Sample fashion collections
+- Sample booking history
+- Sample earnings data
+
+Use varied clothing photographs and realistic descriptions.
+
+Include traditional Indian clothing and contemporary Western fashion.
+
+All sample data must be clearly identifiable as demonstration data.
+
+Include a Reset Demo button.
+
+---
+
+## 28. INVESTOR DEMO MODE
+
+Create a special mode called:
+
+**EXPERIENCE REWEAR AI**
+
+Create a guided, interactive startup demonstration lasting approximately two to three minutes.
+
+Demonstrate:
+
+1. Cinematic brand introduction.
+2. Enter the personalized dashboard.
+3. Open the digital wardrobe.
+4. Upload a clothing photograph.
+5. Perform Gemini clothing analysis when configured.
+6. Select an interview occasion.
+7. Generate three stylish outfits.
+8. Identify a missing clothing item.
+9. Discover a compatible thrift item.
+10. Explore a premium suit rental.
+11. Complete a simulated rental booking.
+12. Show updated seller earnings.
+13. Finish with a sustainability overview.
+
+Make this experience visually spectacular and technically reliable.
+
+Create a functional Next Step button for the guided demonstration.
+
+---
+
+## 29. FUNCTIONALITY AND QUALITY REQUIREMENTS
+
+Every important button must actually work.
+
+Do not create:
+
+- Empty pages
+- Broken navigation
+- Nonfunctional search bars
+- Fake upload interfaces
+- Dead buttons
+- Random recommendation scores
+- Unnecessary placeholder text
+- Fake AI analysis
+- Misleading transaction confirmations
+- Broken images
+- Unfinished components
+
+Implement:
+
+- Real component state
+- Persistent demonstration data
+- Working image uploads
+- Product search
+- Functional filters
+- Outfit generation
+- Shopping cart
+- Wishlist
+- Rental date calculations
+- Rental availability checks
+- Listing creation
+- Interactive charts
+- Error handling
+- Loading states
+- Empty states
+- Confirmation dialogs
+- Toast notifications
+- Reset functionality
+
+Clearly distinguish live Gemini-powered features from rule-based demonstration features.
+
+---
+
+## 30. FINAL DESIGN QUALITY AUDIT
+
+Before completing the application, review every screen.
+
+Ask:
+
+- Does it look like a premium fashion startup?
+- Is the typography memorable?
+- Does the landing page create a strong first impression?
+- Are the outfit collages visually impressive?
+- Is the AI Style Lab unique?
+- Are the animations smooth?
+- Does the marketplace look authentic?
+- Are the fashion photographs high quality?
+- Is every primary button functional?
+- Does the application work on mobile?
+- Can a judge understand the business concept immediately?
+- Are sample data and simulated features clearly identified?
+- Does the entire experience feel like one coherent brand?
+
+If any page looks generic, redesign it.
+
+If any interaction is broken, repair it.
+
+If any screen lacks visual hierarchy, improve it.
+
+---
+
+## 31. FINAL EXECUTION COMMAND
+
+Build the application now.
+
+Do not return only a description of what you would build.
+
+Generate the working source code, complete visual interface, application logic, Gemini integration where supported, demonstration data and interactive preview.
+
+Prioritize:
+
+1. Extraordinary visual design.
+2. Functional digital wardrobe.
+3. Gemini-powered outfit recommendations.
+4. Smart wardrobe gap finder.
+5. Thrift marketplace.
+6. Clothing rental and resale.
+7. Personal styling experience.
+8. Supporting dashboards.
+
+Implement features incrementally and preserve working functionality.
+
+If the environment cannot support a particular integration, create a clearly labelled functional demonstration fallback.
+
+Do not sacrifice quality by attempting unnecessary complexity before completing the core experience.
+
+The finished prototype should feel like a next-generation AI fashion platform from 2030.
+
+Make it cinematic. Make it intelligent. Make it immersive. Make it unforgettable.
+
+**REWEAR AI — THE FUTURE OF PERSONAL FASHION.**
+
+Start building immediately.

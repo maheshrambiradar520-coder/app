@@ -1,0 +1,296 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Authenticated ReWear AI user account and preferences (PII-isolated to owner and admin).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "role": { "type": "string", "enum": ["customer", "seller", "verified_store", "admin"] },
+        "city": { "type": "string", "maxLength": 64 },
+        "area": { "type": "string", "maxLength": 80 },
+        "fashionGender": { "type": "string", "enum": ["Menswear", "Womenswear", "Gender-Fluid"] },
+        "undertone": { "type": "string", "enum": ["Warm", "Cool", "Neutral"] },
+        "preferredFit": { "type": "string", "maxLength": 40 },
+        "monthlyBudget": { "type": "number" },
+        "preferredStyles": { "type": "array" },
+        "language": { "type": "string", "enum": ["en", "hi", "kn", "mr"] },
+        "themePreference": { "type": "string", "enum": ["light", "dark", "system"] },
+        "onboardingCompleted": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "role", "createdAt", "updatedAt"]
+    },
+    "FitProfile": {
+      "title": "FitProfile",
+      "description": "Private personal body measurement and sizing profile (strictly owner-only).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "unit": { "type": "string", "enum": ["cm", "in"] },
+        "heightCm": { "type": "number" },
+        "weightKg": { "type": "number" },
+        "chestCm": { "type": "number" },
+        "waistCm": { "type": "number" },
+        "hipCm": { "type": "number" },
+        "shoulderCm": { "type": "number" },
+        "sleeveCm": { "type": "number" },
+        "inseamCm": { "type": "number" },
+        "neckCm": { "type": "number" },
+        "footLengthCm": { "type": "number" },
+        "fitPreference": { "type": "string", "enum": ["Slim", "Regular", "Relaxed", "Oversized"] },
+        "photoConsentGranted": { "type": "boolean" },
+        "aiSilhouetteNotes": { "type": "string", "maxLength": 1000 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "unit", "fitPreference", "photoConsentGranted", "updatedAt"]
+    },
+    "WardrobeItem": {
+      "title": "WardrobeItem",
+      "description": "A garment owned by a user in their digital wardrobe.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "category": { "type": "string", "maxLength": 40 },
+        "color": { "type": "string", "maxLength": 40 },
+        "pattern": { "type": "string", "maxLength": 40 },
+        "brand": { "type": "string", "maxLength": 64 },
+        "size": { "type": "string", "maxLength": 24 },
+        "formality": { "type": "string", "enum": ["Casual", "Smart Casual", "Formal", "Festive"] },
+        "image": { "type": "string", "maxLength": 1200 },
+        "favorite": { "type": "boolean" },
+        "wornCount": { "type": "number" },
+        "occasions": { "type": "array" },
+        "styles": { "type": "array" },
+        "materialNote": { "type": "string", "maxLength": 240 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "category", "color", "formality", "favorite", "wornCount", "createdAt", "updatedAt"]
+    },
+    "SavedOutfit": {
+      "title": "SavedOutfit",
+      "description": "A curated outfit saved by a user from AI Style Lab.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "occasion": { "type": "string", "maxLength": 40 },
+        "style": { "type": "string", "maxLength": 40 },
+        "itemIds": { "type": "array" },
+        "explanation": { "type": "string", "maxLength": 800 },
+        "score": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "occasion", "style", "itemIds", "score", "createdAt"]
+    },
+    "MarketplaceListing": {
+      "title": "MarketplaceListing",
+      "description": "Seller-published thrift sale or rental fashion listing.",
+      "type": "object",
+      "properties": {
+        "sellerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sellerName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "brand": { "type": "string", "maxLength": 64 },
+        "category": { "type": "string", "maxLength": 48 },
+        "condition": { "type": "string", "maxLength": 48 },
+        "size": { "type": "string", "maxLength": 24 },
+        "listingType": { "type": "string", "enum": ["Sale", "Rent", "Sale & Rent"] },
+        "originalPrice": { "type": "number" },
+        "salePrice": { "type": "number" },
+        "rentalPricePerDay": { "type": "number" },
+        "deposit": { "type": "number" },
+        "description": { "type": "string", "maxLength": 1200 },
+        "pickupLocation": { "type": "string", "maxLength": 160 },
+        "image": { "type": "string", "maxLength": 1200 },
+        "status": { "type": "string", "enum": ["Active", "Paused", "Sold", "Rented"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sellerId", "sellerName", "name", "category", "condition", "size", "listingType", "originalPrice", "salePrice", "pickupLocation", "status", "createdAt", "updatedAt"]
+    },
+    "Store": {
+      "title": "Store",
+      "description": "Registered local boutique, thrift store, or rental shop profile.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "storeType": { "type": "string", "maxLength": 48 },
+        "address": { "type": "string", "maxLength": 240 },
+        "city": { "type": "string", "maxLength": 64 },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "googlePlaceId": { "type": "string", "maxLength": 200 },
+        "verified": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "storeType", "address", "city", "verified", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Marketplace thrift purchase order.",
+      "type": "object",
+      "properties": {
+        "buyerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sellerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "itemTitles": { "type": "array" },
+        "totalAmount": { "type": "number" },
+        "deliveryAddress": { "type": "string", "minLength": 5, "maxLength": 240 },
+        "paymentMode": { "type": "string", "enum": ["Cash on Delivery", "Simulated Online Checkout (Demo)", "unconfigured_demo", "razorpay_test"] },
+        "status": { "type": "string", "enum": ["Pending", "Confirmed", "Shipped", "Completed", "Cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["buyerId", "sellerId", "itemTitles", "totalAmount", "deliveryAddress", "paymentMode", "status", "createdAt", "updatedAt"]
+    },
+    "Rental": {
+      "title": "Rental",
+      "description": "Fashion rental reservation with pickup/return schedule and deposit tracking.",
+      "type": "object",
+      "properties": {
+        "renterId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sellerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productName": { "type": "string", "maxLength": 120 },
+        "size": { "type": "string", "maxLength": 24 },
+        "pickupDate": { "type": "string", "maxLength": 20 },
+        "returnDate": { "type": "string", "maxLength": 20 },
+        "days": { "type": "number" },
+        "rentalFee": { "type": "number" },
+        "deposit": { "type": "number" },
+        "totalPayable": { "type": "number" },
+        "stage": { "type": "string", "enum": ["Booked", "Confirmed", "Picked Up", "Return Pending", "Returned", "Deposit Released", "Cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["renterId", "sellerId", "productId", "productName", "size", "pickupDate", "returnDate", "days", "rentalFee", "deposit", "totalPayable", "stage", "createdAt", "updatedAt"]
+    },
+    "Wishlist": {
+      "title": "Wishlist",
+      "description": "Per-user saved wishlist and price-drop watch items.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "itemIds": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "itemIds", "updatedAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "Per-user in-app notifications (price drops, bookings, offers).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 120 },
+        "body": { "type": "string", "maxLength": 400 },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "body", "read", "createdAt"]
+    },
+    "PlannedOutfit": {
+      "title": "PlannedOutfit",
+      "description": "User scheduled outfit calendar entry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "date": { "type": "string", "maxLength": 20 },
+        "eventTitle": { "type": "string", "maxLength": 120 },
+        "occasion": { "type": "string", "maxLength": 40 },
+        "outfitId": { "type": "string", "maxLength": 128 },
+        "worn": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "date", "eventTitle", "occasion", "outfitId", "worn", "createdAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "User private AI stylist chat history metadata.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 120 },
+        "lastMessage": { "type": "string", "maxLength": 500 },
+        "language": { "type": "string", "enum": ["en", "hi", "kn", "mr"] },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "lastMessage", "language", "updatedAt"]
+    },
+    "Report": {
+      "title": "Report",
+      "description": "Listing moderation or abuse report.",
+      "type": "object",
+      "properties": {
+        "reporterId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "targetListingId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reason": { "type": "string", "minLength": 4, "maxLength": 400 },
+        "status": { "type": "string", "enum": ["Open", "Reviewed", "Resolved"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterId", "targetListingId", "reason", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "Private user account profiles and preferences."
+    },
+    "/fitProfiles/{userId}": {
+      "schema": { "$ref": "#/entities/FitProfile" },
+      "description": "Private personal body measurement and fit profiles."
+    },
+    "/wardrobeItems/{itemId}": {
+      "schema": { "$ref": "#/entities/WardrobeItem" },
+      "description": "User-owned digital wardrobe garments."
+    },
+    "/outfits/{outfitId}": {
+      "schema": { "$ref": "#/entities/SavedOutfit" },
+      "description": "User-saved outfits from AI Style Lab."
+    },
+    "/marketplaceListings/{listingId}": {
+      "schema": { "$ref": "#/entities/MarketplaceListing" },
+      "description": "Public active thrift sale and rental marketplace listings."
+    },
+    "/stores/{storeId}": {
+      "schema": { "$ref": "#/entities/Store" },
+      "description": "Registered local boutique, thrift, and rental partner stores."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Thrift purchase orders accessible only to buyer, seller, and admin."
+    },
+    "/rentals/{rentalId}": {
+      "schema": { "$ref": "#/entities/Rental" },
+      "description": "Rental reservations accessible only to renter, seller, and admin."
+    },
+    "/wishlists/{userId}": {
+      "schema": { "$ref": "#/entities/Wishlist" },
+      "description": "User-private wishlists and price-drop watchlists."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "Per-user in-app notifications."
+    },
+    "/plannedOutfits/{entryId}": {
+      "schema": { "$ref": "#/entities/PlannedOutfit" },
+      "description": "Per-user outfit calendar entries."
+    },
+    "/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "Per-user private AI stylist conversation threads."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/Report" },
+      "description": "User-submitted moderation reports."
+    }
+  }
+}
